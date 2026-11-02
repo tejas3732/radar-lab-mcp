@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "radar-lab": {
+      "url": "https://app.partnershipintel.com/api/mcp/radar"
+    }
+  }
+}
