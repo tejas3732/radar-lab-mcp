@@ -2,7 +2,7 @@
 
 Ask your AI assistant which newsletters to sponsor, and get answers backed by real ads.
 
-[Radar Lab](https://partnershipintel.com) by Partnership Intel tracks thousands of newsletters and the sponsors that run in them. This connector brings that data into Cursor, Claude, ChatGPT and other AI tools that support MCP (Model Context Protocol, the standard way AI apps plug into outside data).
+[Radar Lab](https://getradarlab.com) tracks thousands of newsletters and the sponsors that run in them. This connector brings that data into Cursor, Claude, ChatGPT and other AI tools that support MCP (Model Context Protocol, the standard way AI apps plug into outside data).
 
 This repo holds only the setup files and docs. The server itself is hosted by Partnership Intel, so there is nothing to install or run.
 
@@ -22,7 +22,7 @@ Every answer links back to proof: the actual newsletter issue where the ad ran.
 Server address:
 
 ```
-https://app.partnershipintel.com/api/mcp/radar
+https://app.getradarlab.com/api/mcp/radar
 ```
 
 The first time you use it, a sign-in window opens: enter your Radar Lab email and the one-time code we send you. There are no API keys or passwords to copy. You need Radar Lab Pro or an active Research Pass (see Plans below).
@@ -37,7 +37,7 @@ Or add this to `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` (one pr
 {
   "mcpServers": {
     "radar-lab": {
-      "url": "https://app.partnershipintel.com/api/mcp/radar"
+      "url": "https://app.getradarlab.com/api/mcp/radar"
     }
   }
 }
@@ -54,7 +54,7 @@ You can also add it by hand: **Settings → Connectors → Add custom connector*
 **Claude Code:**
 
 ```bash
-claude mcp add --transport http radar-lab https://app.partnershipintel.com/api/mcp/radar
+claude mcp add --transport http radar-lab https://app.getradarlab.com/api/mcp/radar
 ```
 
 ### ChatGPT
@@ -75,12 +75,12 @@ The connector works with a paid Radar Lab account.
 | Research Pass | $29 one time, 5 days of everything | Yes |
 | Pro | $49 a month | Yes |
 
-See current prices and yearly options at [partnershipintel.com](https://partnershipintel.com).
+See current prices and yearly options at [getradarlab.com](https://getradarlab.com).
 
 ## Help
 
-- Help Center: [app.partnershipintel.com/help-center](https://app.partnershipintel.com/help-center)
-- Website: [partnershipintel.com](https://partnershipintel.com)
+- Help Center: [app.getradarlab.com/help-center](https://app.getradarlab.com/help-center)
+- Website: [getradarlab.com](https://getradarlab.com)
 
 ## License
 

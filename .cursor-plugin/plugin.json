@@ -5,9 +5,9 @@
   "description": "Find the newsletters worth sponsoring in your market, see where your competitors already sponsor, and check the real ads behind every pick.",
   "author": {
     "name": "Partnership Intel",
-    "url": "https://partnershipintel.com"
+    "url": "https://getradarlab.com"
   },
-  "homepage": "https://partnershipintel.com",
+  "homepage": "https://getradarlab.com",
   "repository": "https://github.com/tejas3732/radar-lab-mcp",
   "license": "MIT",
   "keywords": ["newsletter sponsorship", "newsletter ads", "competitor research", "sponsorships", "marketing", "mcp"]
