@@ -1,0 +1,25 @@
+{
+  "name": "radar-lab",
+  "version": "1.1.0",
+  "description": "Competitive marketing intelligence powered by real newsletter evidence: competitor research, market validation, go-to-market planning and advertiser discovery. Free to start, no credit card, read-only.",
+  "author": {
+    "name": "Radar Lab",
+    "email": "hello@getradarlab.com",
+    "url": "https://getradarlab.com"
+  },
+  "homepage": "https://getradarlab.com/mcp/",
+  "repository": "https://github.com/tejas3732/radar-lab-mcp",
+  "license": "MIT",
+  "keywords": [
+    "competitive intelligence",
+    "competitor research",
+    "market research",
+    "market validation",
+    "go-to-market",
+    "advertiser discovery",
+    "newsletter sponsorships",
+    "company intelligence",
+    "marketing",
+    "mcp"
+  ]
+}

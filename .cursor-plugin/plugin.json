@@ -1,14 +1,35 @@
 {
   "name": "radar-lab",
   "displayName": "Radar Lab",
-  "version": "1.0.0",
-  "description": "Find the newsletters worth sponsoring in your market, see where your competitors already sponsor, and check the real ads behind every pick.",
+  "version": "1.1.0",
+  "description": "Competitive marketing intelligence powered by real newsletter evidence: competitor research, market validation, go-to-market planning and advertiser discovery. Free to start, no credit card, read-only.",
   "author": {
-    "name": "Partnership Intel",
-    "url": "https://getradarlab.com"
+    "name": "Radar Lab",
+    "email": "hello@getradarlab.com"
   },
-  "homepage": "https://getradarlab.com",
+  "publisher": "Radar Lab",
+  "homepage": "https://getradarlab.com/mcp/",
   "repository": "https://github.com/tejas3732/radar-lab-mcp",
   "license": "MIT",
-  "keywords": ["newsletter sponsorship", "newsletter ads", "competitor research", "sponsorships", "marketing", "mcp"]
+  "logo": "assets/logo.png",
+  "category": "integrations",
+  "keywords": [
+    "competitive intelligence",
+    "competitor research",
+    "market research",
+    "market validation",
+    "go-to-market",
+    "advertiser discovery",
+    "newsletter sponsorships",
+    "company intelligence",
+    "marketing",
+    "mcp"
+  ],
+  "tags": [
+    "marketing",
+    "research",
+    "competitive-intelligence"
+  ],
+  "mcpServers": "./.mcp.json",
+  "skills": "./skills/"
 }
