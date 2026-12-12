@@ -1,6 +1,7 @@
 {
   "mcpServers": {
     "radar-lab": {
+      "type": "http",
       "url": "https://app.getradarlab.com/api/mcp/radar"
     }
   }

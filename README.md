@@ -1,37 +1,37 @@
-# Radar Lab MCP
+# Radar Lab
 
-Ask your AI assistant which newsletters to sponsor, and get answers backed by real ads.
+Competitive marketing intelligence powered by real newsletter evidence, inside Cursor, Grok Build, Claude and other AI apps. Built for founders, indie hackers, marketers, growth teams, agencies and developers doing market research.
 
-[Radar Lab](https://getradarlab.com) tracks thousands of newsletters and the sponsors that run in them. This connector brings that data into Cursor, Claude, ChatGPT and other AI tools that support MCP (Model Context Protocol, the standard way AI apps plug into outside data).
+[Radar Lab](https://getradarlab.com) reads thousands of newsletter issues and records which brands sponsor which newsletters, when, and how often they come back. This plugin connects your AI agent to Radar Lab through MCP (Model Context Protocol, the standard way AI apps plug into outside data), so it can answer marketing and go-to-market questions with evidence instead of guesses.
 
-This repo holds only the setup files and docs. The server itself is hosted by Partnership Intel, so there is nothing to install or run.
+- **Free to start.** No credit card, and no business setup required.
+- **Four Free research tools** for any Radar Lab account.
+- **Read-only.** Radar Lab can't change anything, see billing or contact anyone.
+- **Real evidence.** Answers come from newsletter issues Radar Lab observed, with issue links as proof (one per answer on Free, all of them on Pro).
+- **Optional Pro** adds deeper intelligence and, if you add your business, personalised picks.
+
+This repo holds only the plugin files. The MCP server is hosted by Radar Lab, so there is nothing to install or run.
 
 ## What you can ask
 
-- **Which newsletters fit my market?** Ranked picks for your business, with the reasons each one fits.
-- **Where do my competitors sponsor?** The newsletters your competitors pay for, and the ones they use that you don't (your gaps).
-- **Who sponsors in my space?** The brands buying newsletter ads in your market, and where.
-- **What has a brand sponsored?** A company's newsletter sponsorship history.
-- **Tell me about a newsletter.** Audience, subscribers, price and booking details where we have them, plus recent sponsors.
-- **What changed this week?** New sponsors and new placements since you last asked.
+- "Where does Semrush advertise, and does it come back?"
+- "Who sponsors newsletters in the AI market right now?"
+- "Which newsletters reach B2B marketers, and who already sponsors them?"
+- "Tell me about [a newsletter]: its markets, recent sponsors and whether they come back."
+- "Map the active advertisers in fintech for our go-to-market plan."
 
-Every answer links back to proof: the actual newsletter issue where the ad ran.
+## Install
 
-## Connect it
+### Cursor and Grok Build
 
-Server address:
+There are two ways in:
 
-```
-https://app.getradarlab.com/api/mcp/radar
-```
+- **Plugin (recommended):** installs the Radar Lab MCP server **and** the Radar Lab skill, which tells the agent when to use Radar Lab. Install it from the plugin marketplace once it's listed, or load this repo as a local plugin by copying it to `~/.cursor/plugins/local/radar-lab` and restarting the app.
+- **MCP server only:** one click, no skill.
 
-The first time you use it, a sign-in window opens: enter your Radar Lab email and the one-time code we send you. There are no API keys or passwords to copy. You need Radar Lab Pro or an active Research Pass (see Plans below).
+  [Add Radar Lab to Cursor / Grok Build](https://cursor.com/install-mcp?name=radar-lab&config=eyJ1cmwiOiJodHRwczovL2FwcC5nZXRyYWRhcmxhYi5jb20vYXBpL21jcC9yYWRhciJ9)
 
-### Cursor
-
-[Add to Cursor](https://cursor.com/en/install-mcp?name=radar-lab&config=eyJ1cmwiOiJodHRwczovL2FwcC5wYXJ0bmVyc2hpcGludGVsLmNvbS9hcGkvbWNwL3JhZGFyIn0=)
-
-Or add this to `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` (one project):
+Or add the server by hand to `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` (one project):
 
 ```json
 {
@@ -43,45 +43,64 @@ Or add this to `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` (one pr
 }
 ```
 
-Then open **Cursor Settings → MCP** and click **Connect** next to Radar Lab to sign in.
-
 ### Claude
 
-Radar Lab is listed in the Claude directory: [claude.ai/directory/radar-lab](https://claude.ai/directory/radar-lab). Click **Connect** and sign in.
+Radar Lab is in the Claude directory: [claude.ai/directory/radar-lab](https://claude.ai/directory/radar-lab). Click **Connect** and sign in.
 
-You can also add it by hand: **Settings → Connectors → Add custom connector**, then paste the server address above.
-
-**Claude Code:**
+Claude Code:
 
 ```bash
 claude mcp add --transport http radar-lab https://app.getradarlab.com/api/mcp/radar
 ```
 
-### ChatGPT
-
-In ChatGPT, open **Settings → Apps & Connectors**, add a custom connector, and paste the server address above. Custom connectors need developer mode turned on and a plan that supports them.
-
 ### Other MCP apps
 
-Any app that supports remote MCP servers over HTTP with OAuth sign-in can use the server address above.
+Any app that supports remote MCP servers over HTTP with OAuth sign-in can use:
 
-## Plans
+```
+https://app.getradarlab.com/api/mcp/radar
+```
 
-The connector works with a paid Radar Lab account.
+## Sign in
 
-| Plan | Price | Includes the connector? |
-| --- | --- | --- |
-| Free trial | $0 | No, the trial is for the web app |
-| Research Pass | $29 one time, 5 days of everything | Yes |
-| Pro | $49 a month | Yes |
+1. The first time the agent uses Radar Lab, your app shows **Connect** or **Needs login** next to it (in Cursor: **Settings → Tools & MCP**).
+2. Click it. A Radar Lab page opens in your browser.
+3. Enter your email and the one-time code Radar Lab sends you. A new email creates a free account.
+4. Click **Allow access**.
 
-See current prices and yearly options at [getradarlab.com](https://getradarlab.com).
+There are no API keys or passwords to copy. Sign-in uses OAuth 2.1 with PKCE and asks only for read access (`radar:read`).
 
-## Help
+## Tools
 
+| Tool | What it does | Free | Pro |
+| --- | --- | :-: | :-: |
+| `radar_brand_sponsorships` | Where a company has sponsored newsletters, with dates and repeats | ✓ | ✓ |
+| `radar_search_newsletters` | Find newsletters by keyword, market or similarity | ✓ | ✓ |
+| `radar_newsletter_details` | One newsletter's markets, recent sponsors and how often they come back | ✓ | ✓ |
+| `radar_market_snapshot` | Who advertises in a market right now | ✓ | |
+| More Pro tools | Brand comparisons, company intelligence, brand mentions, company news, related advertisers, brands in any market | | ✓ |
+
+Free results are lighter (for example the 3 most recent sponsors and one issue link) and have daily and monthly limits, shown in every answer. Pro adds full sponsor lists, all proof links, prices and how to book. Adding your business is optional on Pro and unlocks personalised sponsor picks, competitor gaps and a weekly check-in. See [getradarlab.com/mcp](https://getradarlab.com/mcp/) for plans.
+
+## The plugin
+
+- `.cursor-plugin/plugin.json`: plugin manifest for Cursor and Grok Build.
+- `.claude-plugin/plugin.json`: the same plugin for Claude Code.
+- `.mcp.json`: the remote MCP server address.
+- `skills/radar-lab/SKILL.md`: tells the agent when to use Radar Lab and how to read its facts.
+- `assets/logo.png`: the Radar Lab logo.
+
+## How to read Radar Lab's facts
+
+A sponsorship is something Radar Lab observed in a newsletter issue. It is not spend, budget or campaign results. A missing observation does not mean a brand never advertised there.
+
+## Help and privacy
+
+- Docs: [getradarlab.com/mcp](https://getradarlab.com/mcp/)
 - Help Center: [app.getradarlab.com/help-center](https://app.getradarlab.com/help-center)
-- Website: [getradarlab.com](https://getradarlab.com)
+- Privacy policy: [getradarlab.com/privacy](https://getradarlab.com/privacy/)
+- Support: hello@getradarlab.com
 
 ## License
 
-The files in this repo are MIT licensed. The Radar Lab service and its data are covered by Partnership Intel's terms.
+The files in this repo are MIT licensed. The Radar Lab service and its data are covered by Radar Lab's [terms](https://getradarlab.com/terms/).
